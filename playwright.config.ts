@@ -17,7 +17,14 @@ export default defineConfig({
   ],
   use: {
     baseURL: 'https://playwright.dev',
-    trace: 'on-first-retry',
+    // Capture rich failure evidence so the heal-selector and triage-failures
+    // skills can read it later in a Claude Code session (no API calls needed):
+    //  - trace: a full step-by-step recording kept for any failed test
+    //  - screenshot: a picture at the moment of failure
+    // Playwright also writes error-context.md (the DOM/ARIA snapshot at failure)
+    // automatically — that is what heal-selector reads to find the new locator.
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

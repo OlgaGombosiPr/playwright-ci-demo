@@ -52,3 +52,17 @@ jobs:
           name: allure-report
           path: allure-report/
           retention-days: 7
+
+      # 8. Save the raw failure evidence (traces, screenshots, error-context.md).
+      #    On an all-green run this folder is empty, so if-no-files-found: ignore
+      #    keeps the step quiet. When a test fails, download this artifact and run
+      #    /heal-selector and /triage-failures on it in a Claude Code session —
+      #    the AI is the interactive Claude session, so there are NO API calls.
+      - name: Upload failure evidence
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
