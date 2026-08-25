@@ -66,3 +66,14 @@ jobs:
           path: test-results/
           retention-days: 7
           if-no-files-found: ignore
+
+      # 9. Save the standalone step-based bug reports (one self-contained HTML per
+      #    failed test, screenshot embedded). Empty on a green run.
+      - name: Upload bug reports
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: bug-reports
+          path: bug-reports/
+          retention-days: 7
+          if-no-files-found: ignore

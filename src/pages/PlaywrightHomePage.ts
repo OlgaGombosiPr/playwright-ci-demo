@@ -13,7 +13,7 @@ export class PlaywrightHomePage {
   constructor(page: Page) {
     this.page = page
     this.heroHeadingLocator = page.getByRole('heading', { level: 1 })
-    this.getStartedButtonLocator = page.getByRole('link', { name: 'Get started' })
+    this.getStartedButtonLocator = page.getByRole('link', { name: 'Get startedX' })
   }
 
   // Open the Playwright home page.
