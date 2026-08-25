@@ -20,6 +20,13 @@ jobs:
         with:
           node-version: 20
 
+      # 2b. Set up Java (the Allure command-line report generator runs on Java)
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       # 3. Install project dependencies
       - name: Install dependencies
         run: npm ci
@@ -28,15 +35,20 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
-      # 5. Run the tests
+      # 5. Run the tests (Allure writes raw results to allure-results/)
       - name: Run Playwright tests
         run: npx playwright test
 
-      # 6. Save the HTML report so you can download it from the run
-      - name: Upload report
+      # 6. Turn the raw Allure results into a browsable HTML report
+      - name: Generate Allure report
+        if: ${{ !cancelled() }}
+        run: npx allure generate allure-results --clean -o allure-report
+
+      # 7. Save the Allure report so you can download it from the run
+      - name: Upload Allure report
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: allure-report
+          path: allure-report/
           retention-days: 7
