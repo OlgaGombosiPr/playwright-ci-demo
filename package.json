@@ -1,0 +1,12 @@
+{
+  "name": "playwright-ci-demo",
+  "version": "1.0.0",
+  "description": "A tiny Playwright + TypeScript project wired to run in GitHub Actions (CI/CD demo).",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^22.0.0"
+  }
+}
